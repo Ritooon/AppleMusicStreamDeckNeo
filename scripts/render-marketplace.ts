@@ -1,5 +1,6 @@
 /**
- * Génère les visuels Marketplace (vignette 1920 × 960, galerie 1920 × 960, icône 288 × 288) dans `marketplace/`.
+ * Génère les visuels Marketplace (vignette 1920 × 960, galerie 1920 × 960, icône 288 × 288) dans `marketplace/`,
+ * ainsi que l'icône du plugin (imgs/plugin/marketplace*.png, 256 et 512 px).
  * Nécessite Playwright (non inclus dans les dépendances) :
  *   npm i -D playwright && npx playwright install chromium
  *   node --experimental-strip-types scripts/render-marketplace.ts
@@ -9,7 +10,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { ACCENT, BACKGROUND, FOREGROUND, glyphs, type GlyphName, keyImage, MUTED } from "../src/icons.ts";
+import { ACCENT, ACCENT_2, FOREGROUND, type GlyphName, keyImage, logoSvg, MUTED } from "../src/icons.ts";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? "playwright");
@@ -71,27 +72,24 @@ const neo = (keySize = 150): string => {
 const page = (body: string, width = 1920, height = 960): string => `<!doctype html><html><head><meta charset="utf-8"><style>
 	* { box-sizing: border-box; margin: 0; }
 	body { width:${width}px; height:${height}px; overflow:hidden; font-family:${FONT}; color:#fff;
-		background: radial-gradient(1200px 700px at 78% 40%, #3b0f1a 0%, rgba(59,15,26,0) 70%), linear-gradient(135deg, #141416 0%, #1c1c1e 100%); }
+		background: radial-gradient(1200px 700px at 78% 40%, #2a1a5e 0%, rgba(42,26,94,0) 70%), linear-gradient(135deg, #141416 0%, #1c1c1e 100%); }
 	.key { border-radius: 18%; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.06); }
 	.key svg { display:block }
 	.neo { background: linear-gradient(180deg,#2b2b2e,#18181a); border-radius: 48px; box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); display:inline-block }
 	.infobar { position: relative; background:#000; border-radius: 10px; overflow:hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) }
-	.touch { width: 46px; height: 10px; border-radius: 6px; background: ${ACCENT}; opacity:.85 }
+	.touch { width: 46px; height: 10px; border-radius: 6px; background: linear-gradient(90deg, ${ACCENT}, ${ACCENT_2}); opacity:.85 }
 	h1 { font-size: 128px; font-weight: 800; letter-spacing: -3px }
 	h2 { font-size: 64px; font-weight: 800; letter-spacing: -1px; line-height: 1.1 }
 	p { font-size: 34px; color:#c7c7cc; line-height: 1.35 }
-	.logo { width: 150px; height:150px; border-radius: 34px; background:${ACCENT}; display:flex; align-items:center; justify-content:center }
 	.tag { display:inline-block; font-size: 26px; padding: 10px 22px; border-radius: 999px; background: rgba(255,255,255,.08); color:#e5e5ea; margin: 0 12px 12px 0 }
 	.caption { font-size: 26px; color:#c7c7cc; text-align:center; margin-top: 16px }
 </style></head><body>${body}</body></html>`;
 
-const logo = (size: number): string =>
-	`<svg xmlns="http://www.w3.org/2000/svg" width="${size * 0.62}" height="${size * 0.62}" viewBox="0 0 100 100">${glyphs.note("#fff")}</svg>`;
 
 const shots: Record<string, string> = {
 	"thumbnail.png": page(`
 		<div style="position:absolute;left:130px;top:250px;width:760px">
-			<div class="logo">${logo(150)}</div>
+			${logoSvg(150)}
 			<h1 style="margin-top:40px">NeoMusic</h1>
 			<p style="margin-top:18px">Control your music from Stream Deck Neo — with now playing on the Infobar.</p>
 		</div>
@@ -134,17 +132,19 @@ const shots: Record<string, string> = {
 				.join("")}
 		</div>`),
 
-	"app-icon.png": `<!doctype html><html><body style="margin:0;width:288px;height:288px;background:${BACKGROUND}">
-		<div style="width:288px;height:288px;background:${ACCENT};display:flex;align-items:center;justify-content:center">${logo(288)}</div></body></html>`,
+	"app-icon.png": `<!doctype html><html><body style="margin:0">${logoSvg(288, 0)}</body></html>`,
+	"../com.ritooon.neomusic.sdPlugin/imgs/plugin/marketplace.png": `<!doctype html><html><body style="margin:0">${logoSvg(256)}</body></html>`,
+	"../com.ritooon.neomusic.sdPlugin/imgs/plugin/marketplace@2x.png": `<!doctype html><html><body style="margin:0">${logoSvg(512)}</body></html>`,
 };
 
 const browser = await chromium.launch();
 const tab = await browser.newPage();
 for (const [file, html] of Object.entries(shots)) {
-	const size = file === "app-icon.png" ? { width: 288, height: 288 } : { width: 1920, height: 960 };
+	const square = file === "app-icon.png" ? 288 : file.endsWith("@2x.png") ? 512 : file.endsWith("marketplace.png") ? 256 : 0;
+	const size = square ? { width: square, height: square } : { width: 1920, height: 960 };
 	await tab.setViewportSize(size);
 	await tab.setContent(html);
-	await tab.screenshot({ path: join(out, file), clip: { x: 0, y: 0, ...size } });
+	await tab.screenshot({ path: join(out, file), clip: { x: 0, y: 0, ...size }, omitBackground: true });
 	console.log(`marketplace/${file}`);
 }
 await browser.close();

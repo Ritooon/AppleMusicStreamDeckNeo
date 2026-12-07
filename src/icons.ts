@@ -9,8 +9,10 @@
  * pour le script de génération et les tests.
  */
 
-/** Couleur d'accent (rouge Apple Music). */
-export const ACCENT = "#fa2d48";
+/** Couleur d'accent (violet NeoMusic). */
+export const ACCENT = "#8b5cf6";
+/** Seconde couleur du dégradé du logo (cyan). */
+export const ACCENT_2 = "#22d3ee";
 /** Couleur principale des pictogrammes. */
 export const FOREGROUND = "#ffffff";
 /** Couleur d'un état « désactivé » (aléatoire / repeat off). */
@@ -46,6 +48,17 @@ export const glyphs = {
 		`${glyphs.repeat(c)}<circle cx="50" cy="50" r="14" fill="${c}"/><path d="M46 45 L51 42 V58" fill="none" stroke="${BACKGROUND}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
 	playlist: (c) =>
 		`<path d="M8 22 H60 M8 42 H60 M8 62 H40" ${stroke(c)}/><path d="M74 28 V72 M74 28 L92 22" ${stroke(c, 7)}/><circle cx="64" cy="74" r="11" fill="${c}"/>`,
+	/** Égaliseur : pictogramme du logo NeoMusic. */
+	bars: (c) =>
+		[
+			[8, 32],
+			[27, 56],
+			[46, 80],
+			[65, 50],
+			[84, 26],
+		]
+			.map(([x, h]) => `<rect x="${x}" y="${50 - h / 2}" width="12" height="${h}" rx="6" fill="${c}"/>`)
+			.join(""),
 	note: (c) =>
 		`<path d="M38 72 V22 L82 12 V62" ${stroke(c, 7)}/><circle cx="28" cy="74" r="12" fill="${c}"/><circle cx="72" cy="64" r="12" fill="${c}"/>`,
 } satisfies Record<string, Glyph>;
@@ -80,12 +93,22 @@ export function listIcon(glyph: GlyphName, size: number): string {
 	return svg(size, `<g transform="scale(${scale})">${glyphs[glyph](FOREGROUND)}</g>`);
 }
 
+/**
+ * Logo NeoMusic : égaliseur blanc sur un carré arrondi en dégradé violet → cyan.
+ * @param radius Rayon des coins, en proportion de la taille (0 pour un carré).
+ */
+export function logoSvg(size: number, radius = 0.22): string {
+	return svg(
+		size,
+		`<defs><linearGradient id="nm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ACCENT}"/><stop offset="1" stop-color="${ACCENT_2}"/></linearGradient></defs>` +
+			`<rect width="${size}" height="${size}" rx="${size * radius}" fill="url(#nm)"/>` +
+			`<g transform="translate(${size * 0.2} ${size * 0.2}) scale(${size * 0.006})">${glyphs.bars(FOREGROUND)}</g>`,
+	);
+}
+
 /** Pochette de remplacement pour l'info bar (pas de pochette disponible / Music fermé). */
 export function artworkPlaceholder(): string {
-	return svg(
-		46,
-		`<rect width="46" height="46" rx="6" fill="${ACCENT}"/><g transform="translate(9 9) scale(0.28)">${glyphs.note(FOREGROUND)}</g>`,
-	);
+	return logoSvg(46, 0.14);
 }
 
 /** Convertit un SVG en data URL utilisable par `setImage` / un item `pixmap`. */

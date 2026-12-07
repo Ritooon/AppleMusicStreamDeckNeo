@@ -1,0 +1,52 @@
+{
+	"Name": "NeoMusic",
+	"Description": "Pilotez Apple Music depuis votre Stream Deck Neo : lecture, favoris, volume, aléatoire, répétition, playlists et info bar « En cours de lecture ».",
+	"com.ritooon.neomusic.play-pause": {
+		"Name": "Lecture / Pause",
+		"Tooltip": "Lance ou met en pause la lecture. L'icône suit l'état du lecteur."
+	},
+	"com.ritooon.neomusic.next": {
+		"Name": "Suivant",
+		"Tooltip": "Passe au titre suivant."
+	},
+	"com.ritooon.neomusic.previous": {
+		"Name": "Précédent",
+		"Tooltip": "Revient au titre précédent."
+	},
+	"com.ritooon.neomusic.favorite": {
+		"Name": "Favori",
+		"Tooltip": "Ajoute ou retire le titre en cours des favoris. Le cœur est plein si le titre est en favori."
+	},
+	"com.ritooon.neomusic.volume-up": {
+		"Name": "Volume +",
+		"Tooltip": "Augmente le volume (Music ou Mac)."
+	},
+	"com.ritooon.neomusic.volume-down": {
+		"Name": "Volume -",
+		"Tooltip": "Diminue le volume (Music ou Mac)."
+	},
+	"com.ritooon.neomusic.shuffle": {
+		"Name": "Aléatoire",
+		"Tooltip": "Active ou désactive le mode aléatoire. Violet = actif."
+	},
+	"com.ritooon.neomusic.repeat": {
+		"Name": "Répéter",
+		"Tooltip": "Change le mode répétition : désactivé → tout → un seul titre."
+	},
+	"com.ritooon.neomusic.playlist": {
+		"Name": "Playlist",
+		"Tooltip": "Lance la playlist configurée."
+	},
+	"com.ritooon.neomusic.now-playing": {
+		"Name": "En cours de lecture",
+		"Tooltip": "Affiche la pochette, le titre, l'artiste et l'avancement dans l'info bar du Stream Deck Neo."
+	},
+	"Localization": {
+		"Access to Music denied": "Accès à Music refusé",
+		"System Settings › Privacy › Automation": "Réglages › Confidentialité › Automatisation",
+		"Music is not responding": "Music ne répond pas",
+		"See the plugin logs": "Voir les logs du plugin",
+		"Music is not open": "Music n'est pas ouvert",
+		"Nothing playing": "Aucune lecture en cours"
+	}
+}

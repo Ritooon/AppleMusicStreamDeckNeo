@@ -7,6 +7,10 @@ import { execFile } from "node:child_process";
  * et jamais interpolées dans le script, pour éviter toute injection.
  */
 export function runAppleScript(script: string, args: readonly string[] = [], timeoutMs = 5000): Promise<string> {
+	// osascript lit un argument commençant par « - » comme une option (ex. « -5 ») et échoue.
+	const unsafe = args.find((arg) => arg.startsWith("-"));
+	if (unsafe !== undefined) return Promise.reject(new Error(`Argument osascript invalide : ${unsafe}`));
+
 	return new Promise((resolve, reject) => {
 		execFile(
 			"/usr/bin/osascript",
@@ -107,10 +111,11 @@ tell application "Music"
 	return newValue as string
 end tell`;
 
-/** argv : [pas] (entier, peut être négatif). Renvoie le nouveau volume de Music. */
+/** argv : [up|down, pas positif]. Renvoie le nouveau volume de Music. */
 export const MUSIC_VOLUME_SCRIPT = `
 on run argv
-	set delta to (item 1 of argv) as integer
+	set delta to (item 2 of argv) as integer
+	if (item 1 of argv) is "down" then set delta to -delta
 	tell application "Music"
 		set newVolume to (sound volume) + delta
 		if newVolume < 0 then set newVolume to 0
@@ -120,10 +125,11 @@ on run argv
 	end tell
 end run`;
 
-/** argv : [pas]. Agit sur le volume de sortie du Mac. Renvoie le nouveau volume système. */
+/** argv : [up|down, pas positif]. Agit sur le volume de sortie du Mac. Renvoie le nouveau volume système. */
 export const SYSTEM_VOLUME_SCRIPT = `
 on run argv
-	set delta to (item 1 of argv) as integer
+	set delta to (item 2 of argv) as integer
+	if (item 1 of argv) is "down" then set delta to -delta
 	set newVolume to (output volume of (get volume settings)) + delta
 	if newVolume < 0 then set newVolume to 0
 	if newVolume > 100 then set newVolume to 100

@@ -1,0 +1,52 @@
+{
+	"Name": "NeoMusic",
+	"Description": "Control Apple Music from your Stream Deck Neo: playback, favorites, volume, shuffle, repeat, playlists and a Now Playing Infobar.",
+	"com.ritooon.neomusic.play-pause": {
+		"Name": "Play / Pause",
+		"Tooltip": "Plays or pauses playback. The icon follows the player state."
+	},
+	"com.ritooon.neomusic.next": {
+		"Name": "Next",
+		"Tooltip": "Skips to the next track."
+	},
+	"com.ritooon.neomusic.previous": {
+		"Name": "Previous",
+		"Tooltip": "Goes back to the previous track."
+	},
+	"com.ritooon.neomusic.favorite": {
+		"Name": "Favorite",
+		"Tooltip": "Adds or removes the current track from your favorites. Filled heart when it is a favorite."
+	},
+	"com.ritooon.neomusic.volume-up": {
+		"Name": "Volume Up",
+		"Tooltip": "Raises the volume (Music app or Mac)."
+	},
+	"com.ritooon.neomusic.volume-down": {
+		"Name": "Volume Down",
+		"Tooltip": "Lowers the volume (Music app or Mac)."
+	},
+	"com.ritooon.neomusic.shuffle": {
+		"Name": "Shuffle",
+		"Tooltip": "Turns shuffle on or off. Purple = on."
+	},
+	"com.ritooon.neomusic.repeat": {
+		"Name": "Repeat",
+		"Tooltip": "Cycles repeat mode: off → all → one."
+	},
+	"com.ritooon.neomusic.playlist": {
+		"Name": "Playlist",
+		"Tooltip": "Plays the configured playlist."
+	},
+	"com.ritooon.neomusic.now-playing": {
+		"Name": "Now Playing",
+		"Tooltip": "Shows the artwork, track, artist and progress on the Stream Deck Neo Infobar."
+	},
+	"Localization": {
+		"Access to Music denied": "Access to Music denied",
+		"System Settings › Privacy › Automation": "System Settings › Privacy › Automation",
+		"Music is not responding": "Music is not responding",
+		"See the plugin logs": "See the plugin logs",
+		"Music is not open": "Music is not open",
+		"Nothing playing": "Nothing playing"
+	}
+}

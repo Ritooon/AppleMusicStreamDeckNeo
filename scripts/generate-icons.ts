@@ -29,10 +29,10 @@ const actions: Record<string, [GlyphName, GlyphName, string?]> = {
 	shuffle: ["shuffle", "shuffle", MUTED],
 	repeat: ["repeat", "repeat", MUTED],
 	playlist: ["playlist", "playlist", ACCENT],
-	"now-playing": ["note", "note", ACCENT],
+	"now-playing": ["bars", "bars", ACCENT],
 };
 
-write("plugin/category-icon.svg", listIcon("note", 28));
+write("plugin/category-icon.svg", listIcon("bars", 28));
 for (const [name, [listGlyph, keyGlyph, color]] of Object.entries(actions)) {
 	write(`actions/${name}/icon.svg`, listIcon(listGlyph, 20));
 	write(`actions/${name}/key.svg`, keyImage(keyGlyph, color));

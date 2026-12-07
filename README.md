@@ -8,10 +8,10 @@ Plugin Stream Deck (SDK 3, Node.js) pour piloter **Apple Music sur macOS** depui
 | --- | --- | --- |
 | Lecture / Pause | Une seule touche pour lancer ou mettre en pause | Icône ▶︎ à l'arrêt, ❚❚ pendant la lecture |
 | Suivant / Précédent | Titre suivant / précédent | — |
-| Favori | Ajoute ou retire le titre en cours des favoris | Cœur plein (rouge) si le titre est en favori |
+| Favori | Ajoute ou retire le titre en cours des favoris | Cœur plein (violet) si le titre est en favori |
 | Volume + / Volume - | Change le volume de **l'app Music** (défaut) ou du **Mac**, pas réglable (1–20, défaut 5) | Niveau en % sous l'icône |
-| Aléatoire | Active ou désactive le mode aléatoire | Rouge = actif, gris = inactif |
-| Répéter | Désactivé → tout → un seul titre | Gris / rouge / rouge avec badge « 1 » |
+| Aléatoire | Active ou désactive le mode aléatoire | Violet = actif, gris = inactif |
+| Répéter | Désactivé → tout → un seul titre | Gris / violet / violet avec badge « 1 » |
 | Playlist | Lance la playlist choisie dans l'inspecteur (liste lue dans Music), avec l'option d'activer ou de couper l'aléatoire | Nom de la playlist sous l'icône |
 | En cours de lecture (info bar Neo) | Pochette, titre, artiste — album, barre de progression et temps `1:23 / 3:45` | Pochette atténuée en pause |
 
@@ -43,6 +43,16 @@ Autres commandes : `npm test` (tests unitaires), `npm run typecheck`, `npm run v
 - Les images des touches sont des SVG générés à l'exécution (`src/icons.ts`) ; les mêmes pictogrammes servent à générer les icônes statiques du manifeste (`npm run icons`).
 - **Pochette** : d'abord la pochette embarquée dans la piste (export AppleScript puis réduction avec `sips`). Pour les titres Apple Music en streaming, AppleScript ne la fournit souvent pas : le plugin la cherche alors sur l'API publique **iTunes Search** (artiste + titre). Les pochettes sont mises en cache.
 - Info bar : layout `layouts/now-playing.json` (232 × 50 px). Seuls les éléments modifiés sont renvoyés au Stream Deck.
+
+## Langues
+
+Le plugin est en anglais (langue par défaut) et en français. Stream Deck choisit selon sa propre langue.
+
+- Noms et infobulles des actions : `en.json` / `fr.json` dans le dossier `.sdPlugin` (le manifeste contient l'anglais).
+- Messages de l'info bar : section `Localization` de ces mêmes fichiers, lue avec `streamDeck.i18n.t()`.
+- Inspecteurs de propriétés : `SDPIComponents.i18n.locales` dans chaque fichier `ui/*.html`.
+
+Pour ajouter une langue (de, es, ja, ko, zh_CN, zh_TW), créer le fichier JSON correspondant et compléter les deux fichiers HTML. Le test `test/i18n.test.ts` vérifie que tout est traduit.
 
 ## Limites connues
 

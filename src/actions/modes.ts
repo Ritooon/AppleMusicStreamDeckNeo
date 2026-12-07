@@ -4,7 +4,7 @@ import { ACCENT, keyImage, MUTED } from "../icons";
 import { music, type MusicSnapshot } from "../music/music-controller";
 import { MusicKeyAction } from "./music-key-action";
 
-/** Mode aléatoire : icône rouge quand actif, grise sinon. */
+/** Mode aléatoire : icône violette quand actif, grise sinon. */
 @action({ UUID: "com.ritooon.neomusic.shuffle" })
 export class ShuffleAction extends MusicKeyAction {
 	protected override render(snapshot: MusicSnapshot): string {
@@ -16,7 +16,7 @@ export class ShuffleAction extends MusicKeyAction {
 	}
 }
 
-/** Mode repeat : off (gris) → tout (rouge) → un seul titre (rouge, badge « 1 »). */
+/** Mode repeat : off (gris) → tout (violet) → un seul titre (violet, badge « 1 »). */
 @action({ UUID: "com.ritooon.neomusic.repeat" })
 export class RepeatAction extends MusicKeyAction {
 	protected override render(snapshot: MusicSnapshot): string {

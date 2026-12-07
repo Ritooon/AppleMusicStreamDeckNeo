@@ -5,10 +5,10 @@
 	"Author": "Ritooon",
 	"Actions": [
 		{
-			"Name": "Lecture / Pause",
+			"Name": "Play / Pause",
 			"UUID": "com.ritooon.neomusic.play-pause",
 			"Icon": "imgs/actions/play-pause/icon",
-			"Tooltip": "Lance ou met en pause la lecture. L'icône suit l'état du lecteur.",
+			"Tooltip": "Plays or pauses playback. The icon follows the player state.",
 			"Controllers": [
 				"Keypad"
 			],
@@ -22,10 +22,10 @@
 			"SupportedInMultiActions": true
 		},
 		{
-			"Name": "Suivant",
+			"Name": "Next",
 			"UUID": "com.ritooon.neomusic.next",
 			"Icon": "imgs/actions/next/icon",
-			"Tooltip": "Passe au titre suivant.",
+			"Tooltip": "Skips to the next track.",
 			"Controllers": [
 				"Keypad"
 			],
@@ -39,10 +39,10 @@
 			"SupportedInMultiActions": true
 		},
 		{
-			"Name": "Précédent",
+			"Name": "Previous",
 			"UUID": "com.ritooon.neomusic.previous",
 			"Icon": "imgs/actions/previous/icon",
-			"Tooltip": "Revient au titre précédent.",
+			"Tooltip": "Goes back to the previous track.",
 			"Controllers": [
 				"Keypad"
 			],
@@ -56,10 +56,10 @@
 			"SupportedInMultiActions": true
 		},
 		{
-			"Name": "Favori",
+			"Name": "Favorite",
 			"UUID": "com.ritooon.neomusic.favorite",
 			"Icon": "imgs/actions/favorite/icon",
-			"Tooltip": "Ajoute ou retire le titre en cours des favoris. Le cœur est plein si le titre est en favori.",
+			"Tooltip": "Adds or removes the current track from your favorites. Filled heart when it is a favorite.",
 			"Controllers": [
 				"Keypad"
 			],
@@ -73,10 +73,10 @@
 			"SupportedInMultiActions": true
 		},
 		{
-			"Name": "Volume +",
+			"Name": "Volume Up",
 			"UUID": "com.ritooon.neomusic.volume-up",
 			"Icon": "imgs/actions/volume-up/icon",
-			"Tooltip": "Augmente le volume (Music ou Mac).",
+			"Tooltip": "Raises the volume (Music app or Mac).",
 			"Controllers": [
 				"Keypad"
 			],
@@ -91,10 +91,10 @@
 			"PropertyInspectorPath": "ui/volume.html"
 		},
 		{
-			"Name": "Volume -",
+			"Name": "Volume Down",
 			"UUID": "com.ritooon.neomusic.volume-down",
 			"Icon": "imgs/actions/volume-down/icon",
-			"Tooltip": "Diminue le volume (Music ou Mac).",
+			"Tooltip": "Lowers the volume (Music app or Mac).",
 			"Controllers": [
 				"Keypad"
 			],
@@ -109,10 +109,10 @@
 			"PropertyInspectorPath": "ui/volume.html"
 		},
 		{
-			"Name": "Aléatoire",
+			"Name": "Shuffle",
 			"UUID": "com.ritooon.neomusic.shuffle",
 			"Icon": "imgs/actions/shuffle/icon",
-			"Tooltip": "Active ou désactive le mode aléatoire. Rouge = actif.",
+			"Tooltip": "Turns shuffle on or off. Purple = on.",
 			"Controllers": [
 				"Keypad"
 			],
@@ -126,10 +126,10 @@
 			"SupportedInMultiActions": true
 		},
 		{
-			"Name": "Répéter",
+			"Name": "Repeat",
 			"UUID": "com.ritooon.neomusic.repeat",
 			"Icon": "imgs/actions/repeat/icon",
-			"Tooltip": "Change le mode répétition : désactivé → tout → un seul titre.",
+			"Tooltip": "Cycles repeat mode: off → all → one.",
 			"Controllers": [
 				"Keypad"
 			],
@@ -146,7 +146,7 @@
 			"Name": "Playlist",
 			"UUID": "com.ritooon.neomusic.playlist",
 			"Icon": "imgs/actions/playlist/icon",
-			"Tooltip": "Lance la playlist configurée.",
+			"Tooltip": "Plays the configured playlist.",
 			"Controllers": [
 				"Keypad"
 			],
@@ -161,10 +161,10 @@
 			"PropertyInspectorPath": "ui/playlist.html"
 		},
 		{
-			"Name": "En cours de lecture",
+			"Name": "Now Playing",
 			"UUID": "com.ritooon.neomusic.now-playing",
 			"Icon": "imgs/actions/now-playing/icon",
-			"Tooltip": "Affiche la pochette, le titre, l'artiste et l'avancement dans l'info bar du Stream Deck Neo.",
+			"Tooltip": "Shows the artwork, track, artist and progress on the Stream Deck Neo Infobar.",
 			"Controllers": [
 				"Neo"
 			],
@@ -178,7 +178,7 @@
 	"Category": "NeoMusic",
 	"CategoryIcon": "imgs/plugin/category-icon",
 	"CodePath": "bin/plugin.js",
-	"Description": "Pilotez Apple Music depuis votre Stream Deck Neo : lecture, favoris, volume, aléatoire, répétition, playlists et info bar « En cours de lecture ».",
+	"Description": "Control Apple Music from your Stream Deck Neo: playback, favorites, volume, shuffle, repeat, playlists and a Now Playing Infobar.",
 	"Icon": "imgs/plugin/marketplace",
 	"SDKVersion": 3,
 	"Software": {
