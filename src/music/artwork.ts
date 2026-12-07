@@ -45,7 +45,7 @@ async function fromMusicApp(): Promise<string | undefined> {
 		const result = await runAppleScript(EXPORT_ARTWORK_SCRIPT, [raw]);
 		if (result.trim() !== "ok") return undefined;
 
-		await exec("sips", ["-s", "format", "jpeg", "-Z", String(SIZE), raw, "--out", jpg]);
+		await exec("/usr/bin/sips", ["-s", "format", "jpeg", "-Z", String(SIZE), raw, "--out", jpg]);
 		const data = await readFile(jpg);
 		return data.length > 0 ? `data:image/jpeg;base64,${data.toString("base64")}` : undefined;
 	} finally {

@@ -28,7 +28,12 @@ export type MusicSnapshot = MusicStatus & {
 	artwork?: string;
 	/** Volume de sortie du Mac (0–100), mis à jour seulement si une touche volume « système » est visible. */
 	systemVolume?: number;
+	/** Erreur de la dernière lecture d'état (ex. accès à Music refusé par macOS). */
+	error?: MusicError;
 };
+
+/** `permission` : macOS refuse à Stream Deck le contrôle de Music (réglage Automatisation). */
+export type MusicError = "permission" | "other";
 
 type Listener = (snapshot: MusicSnapshot) => void;
 
@@ -89,14 +94,17 @@ class MusicController {
 		this.#polling = true;
 		try {
 			let status: MusicStatus;
+			let error: MusicError | undefined;
 			try {
-				status = parseStatus(await runAppleScript(STATUS_SCRIPT));
+				// Délai large : au premier appel, macOS affiche la demande d'autorisation « Automatisation ».
+				status = parseStatus(await runAppleScript(STATUS_SCRIPT, [], 30000));
 			} catch (e) {
-				logger.warn(`Lecture de l'état impossible : ${String(e)}`);
+				logger.error(`Lecture de l'état impossible : ${String(e)}`);
 				status = { ...NOT_RUNNING };
+				error = isPermissionError(e) ? "permission" : "other";
 			}
 
-			const next: MusicSnapshot = { ...status };
+			const next: MusicSnapshot = { ...status, error };
 			if (this.#systemVolumeConsumers.size > 0) {
 				try {
 					next.systemVolume = clampVolume(parseNumber(await runAppleScript(SYSTEM_VOLUME_GET_SCRIPT)));
@@ -191,6 +199,11 @@ class MusicController {
 		}
 		return this.#playlists;
 	}
+}
+
+/** Erreurs AppleScript liées au réglage Confidentialité → Automatisation de macOS. */
+function isPermissionError(e: unknown): boolean {
+	return /-1743|-1744|not authori[sz]ed|n.est pas autoris|not allowed/i.test(String(e));
 }
 
 export type VolumeTarget = "music" | "system";

@@ -9,7 +9,7 @@ import { execFile } from "node:child_process";
 export function runAppleScript(script: string, args: readonly string[] = [], timeoutMs = 5000): Promise<string> {
 	return new Promise((resolve, reject) => {
 		execFile(
-			"osascript",
+			"/usr/bin/osascript",
 			["-e", script, ...args],
 			{ timeout: timeoutMs, maxBuffer: 4 * 1024 * 1024, encoding: "utf8" },
 			(error, stdout, stderr) => {
