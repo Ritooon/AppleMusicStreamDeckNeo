@@ -25,8 +25,8 @@ export function runAppleScript(script: string, args: readonly string[] = [], tim
 
 /** Préambule commun : séparateurs identiques à ceux de `parse.ts`. */
 const SEPARATORS = `
-	set RS to character id 30
-	set US to character id 31`;
+	set fieldSep to character id 30
+	set itemSep to character id 31`;
 
 /**
  * État complet du lecteur en un seul appel (interrogé toutes les secondes).
@@ -37,56 +37,56 @@ on run argv
 	${SEPARATORS}
 	if application "Music" is not running then return "not_running"
 	tell application "Music"
-		set st to player state as string
-		set sh to "false"
-		set rp to "off"
-		set vol to "0"
-		set po to "0"
-		set pid to ""
-		set tn to ""
-		set ar to ""
-		set al to ""
-		set du to "0"
-		set fav to "false"
+		set playerState to player state as string
+		set shuffleState to "false"
+		set repeatState to "off"
+		set volumeLevel to "0"
+		set positionValue to "0"
+		set trackId to ""
+		set trackName to ""
+		set artistName to ""
+		set albumName to ""
+		set durationValue to "0"
+		set favoriteState to "false"
 		try
-			set sh to shuffle enabled as string
+			set shuffleState to shuffle enabled as string
 		end try
 		try
-			set rp to song repeat as string
+			set repeatState to song repeat as string
 		end try
 		try
-			set vol to sound volume as string
+			set volumeLevel to sound volume as string
 		end try
 		try
-			set po to player position as string
+			set positionValue to player position as string
 		end try
-		if st is not "stopped" then
+		if playerState is not "stopped" then
 			try
-				set t to current track
-				set tn to name of t
+				set theTrack to current track
+				set trackName to name of theTrack
 				try
-					set ar to artist of t
+					set artistName to artist of theTrack
 				end try
 				try
-					set al to album of t
+					set albumName to album of theTrack
 				end try
 				try
-					set du to (duration of t) as string
+					set durationValue to (duration of theTrack) as string
 				end try
 				try
-					set pid to persistent ID of t
+					set trackId to persistent ID of theTrack
 				end try
 				try
-					set fav to (favorited of t) as string
+					set favoriteState to (favorited of theTrack) as string
 				on error
 					try
-						set fav to (loved of t) as string
+						set favoriteState to (loved of theTrack) as string
 					end try
 				end try
 			end try
 		end if
 	end tell
-	return "ok" & RS & st & RS & sh & RS & rp & RS & vol & RS & po & RS & pid & RS & tn & RS & ar & RS & al & RS & du & RS & fav
+	return "ok" & fieldSep & playerState & fieldSep & shuffleState & fieldSep & repeatState & fieldSep & volumeLevel & fieldSep & positionValue & fieldSep & trackId & fieldSep & trackName & fieldSep & artistName & fieldSep & albumName & fieldSep & durationValue & fieldSep & favoriteState
 end run`;
 
 export const PLAY_PAUSE_SCRIPT = `tell application "Music" to playpause`;
@@ -96,13 +96,13 @@ export const PREVIOUS_SCRIPT = `tell application "Music" to previous track`;
 /** Bascule le favori de la piste courante (`favorited` sur macOS récents, `loved` sur les plus anciens). */
 export const TOGGLE_FAVORITE_SCRIPT = `
 tell application "Music"
-	set t to current track
+	set theTrack to current track
 	try
-		set newValue to not (favorited of t)
-		set favorited of t to newValue
+		set newValue to not (favorited of theTrack)
+		set favorited of theTrack to newValue
 	on error
-		set newValue to not (loved of t)
-		set loved of t to newValue
+		set newValue to not (loved of theTrack)
+		set loved of theTrack to newValue
 	end try
 	return newValue as string
 end tell`;
@@ -159,15 +159,15 @@ end run`;
 export const LIST_PLAYLISTS_SCRIPT = `
 on run argv
 	${SEPARATORS}
-	set out to ""
+	set resultText to ""
 	tell application "Music"
-		repeat with p in (every user playlist)
+		repeat with thePlaylist in (every user playlist)
 			try
-				set out to out & (persistent ID of p) & RS & (name of p) & US
+				set resultText to resultText & (persistent ID of thePlaylist) & fieldSep & (name of thePlaylist) & itemSep
 			end try
 		end repeat
 	end tell
-	return out
+	return resultText
 end run`;
 
 /** argv : [persistent ID, "true"|"false"|"keep" pour l'aléatoire]. */
@@ -176,10 +176,10 @@ on run argv
 	set playlistId to item 1 of argv
 	set shuffleMode to item 2 of argv
 	tell application "Music"
-		set p to (first playlist whose persistent ID is playlistId)
+		set thePlaylist to (first playlist whose persistent ID is playlistId)
 		if shuffleMode is "true" then set shuffle enabled to true
 		if shuffleMode is "false" then set shuffle enabled to false
-		play p
+		play thePlaylist
 	end tell
 	return "ok"
 end run`;
@@ -193,20 +193,20 @@ on run argv
 	set outPath to item 1 of argv
 	tell application "Music"
 		try
-			set a to artwork 1 of current track
-			set d to raw data of a
+			set theArtwork to artwork 1 of current track
+			set artworkData to raw data of theArtwork
 		on error
 			return "none"
 		end try
 	end tell
-	set f to open for access (POSIX file outPath) with write permission
+	set outFile to open for access (POSIX file outPath) with write permission
 	try
-		set eof f to 0
-		write d to f
-		close access f
+		set eof outFile to 0
+		write artworkData to outFile
+		close access outFile
 	on error
 		try
-			close access f
+			close access outFile
 		end try
 		return "none"
 	end try
