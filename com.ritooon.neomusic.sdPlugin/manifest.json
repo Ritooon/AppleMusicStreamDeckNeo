@@ -112,7 +112,7 @@
 			"Name": "Aléatoire",
 			"UUID": "com.ritooon.neomusic.shuffle",
 			"Icon": "imgs/actions/shuffle/icon",
-			"Tooltip": "Active ou désactive le mode aléatoire. Rouge = actif.",
+			"Tooltip": "Active ou désactive le mode aléatoire. Violet = actif.",
 			"Controllers": [
 				"Keypad"
 			],

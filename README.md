@@ -8,10 +8,10 @@ Plugin Stream Deck (SDK 3, Node.js) pour piloter **Apple Music sur macOS** depui
 | --- | --- | --- |
 | Lecture / Pause | Une seule touche pour lancer ou mettre en pause | Icône ▶︎ à l'arrêt, ❚❚ pendant la lecture |
 | Suivant / Précédent | Titre suivant / précédent | — |
-| Favori | Ajoute ou retire le titre en cours des favoris | Cœur plein (rouge) si le titre est en favori |
+| Favori | Ajoute ou retire le titre en cours des favoris | Cœur plein (violet) si le titre est en favori |
 | Volume + / Volume - | Change le volume de **l'app Music** (défaut) ou du **Mac**, pas réglable (1–20, défaut 5) | Niveau en % sous l'icône |
-| Aléatoire | Active ou désactive le mode aléatoire | Rouge = actif, gris = inactif |
-| Répéter | Désactivé → tout → un seul titre | Gris / rouge / rouge avec badge « 1 » |
+| Aléatoire | Active ou désactive le mode aléatoire | Violet = actif, gris = inactif |
+| Répéter | Désactivé → tout → un seul titre | Gris / violet / violet avec badge « 1 » |
 | Playlist | Lance la playlist choisie dans l'inspecteur (liste lue dans Music), avec l'option d'activer ou de couper l'aléatoire | Nom de la playlist sous l'icône |
 | En cours de lecture (info bar Neo) | Pochette, titre, artiste — album, barre de progression et temps `1:23 / 3:45` | Pochette atténuée en pause |
 
