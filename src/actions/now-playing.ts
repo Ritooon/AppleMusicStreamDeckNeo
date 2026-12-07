@@ -1,9 +1,12 @@
-import { action, type FeedbackPayload, type NeoInfobarAction, SingletonAction, type WillAppearEvent, type WillDisappearEvent } from "@elgato/streamdeck";
+import streamDeck, { action, type FeedbackPayload, type NeoInfobarAction, SingletonAction, type WillAppearEvent, type WillDisappearEvent } from "@elgato/streamdeck";
 import type { JsonObject } from "@elgato/utils";
 
 import { artworkPlaceholder, svgDataUrl } from "../icons";
 import { music, type MusicSnapshot } from "../music/music-controller";
 import { formatTime, progressPercent } from "../music/parse";
+
+/** Traduit un texte selon la langue de Stream Deck (fichiers en.json / fr.json du plugin). */
+const t = (key: string): string => streamDeck.i18n.t(key);
 
 const LAYOUT = "layouts/now-playing.json";
 const PLACEHOLDER = svgDataUrl(artworkPlaceholder());
@@ -71,18 +74,18 @@ export class NowPlayingAction extends SingletonAction {
 /** Calcule le contenu de l'info bar à partir de l'état du lecteur. */
 export function toView(snapshot: MusicSnapshot): InfobarView {
 	if (snapshot.error === "permission") {
-		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Accès à Music refusé", artist: "Réglages › Confidentialité › Automatisation", progress: 0, time: "" };
+		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: t("Access to Music denied"), artist: t("System Settings › Privacy › Automation"), progress: 0, time: "" };
 	}
 	if (snapshot.error) {
-		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Music ne répond pas", artist: "Voir les logs du plugin", progress: 0, time: "" };
+		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: t("Music is not responding"), artist: t("See the plugin logs"), progress: 0, time: "" };
 	}
 	if (!snapshot.running) {
-		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Apple Music", artist: "Music n'est pas ouvert", progress: 0, time: "" };
+		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Apple Music", artist: t("Music is not open"), progress: 0, time: "" };
 	}
 
 	const { track } = snapshot;
 	if (!track || snapshot.state === "stopped") {
-		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Apple Music", artist: "Aucune lecture en cours", progress: 0, time: "" };
+		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Apple Music", artist: t("Nothing playing"), progress: 0, time: "" };
 	}
 
 	const subtitle = [track.artist, track.album].filter(Boolean).join(" — ");

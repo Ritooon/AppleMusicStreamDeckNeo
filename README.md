@@ -44,6 +44,16 @@ Autres commandes : `npm test` (tests unitaires), `npm run typecheck`, `npm run v
 - **Pochette** : d'abord la pochette embarquée dans la piste (export AppleScript puis réduction avec `sips`). Pour les titres Apple Music en streaming, AppleScript ne la fournit souvent pas : le plugin la cherche alors sur l'API publique **iTunes Search** (artiste + titre). Les pochettes sont mises en cache.
 - Info bar : layout `layouts/now-playing.json` (232 × 50 px). Seuls les éléments modifiés sont renvoyés au Stream Deck.
 
+## Langues
+
+Le plugin est en anglais (langue par défaut) et en français. Stream Deck choisit selon sa propre langue.
+
+- Noms et infobulles des actions : `en.json` / `fr.json` dans le dossier `.sdPlugin` (le manifeste contient l'anglais).
+- Messages de l'info bar : section `Localization` de ces mêmes fichiers, lue avec `streamDeck.i18n.t()`.
+- Inspecteurs de propriétés : `SDPIComponents.i18n.locales` dans chaque fichier `ui/*.html`.
+
+Pour ajouter une langue (de, es, ja, ko, zh_CN, zh_TW), créer le fichier JSON correspondant et compléter les deux fichiers HTML. Le test `test/i18n.test.ts` vérifie que tout est traduit.
+
 ## Limites connues
 
 - macOS uniquement : Apple Music sous Windows n'offre pas d'interface de script.

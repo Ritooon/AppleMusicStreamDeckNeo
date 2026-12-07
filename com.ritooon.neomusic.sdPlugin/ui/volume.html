@@ -1,18 +1,24 @@
 <!doctype html>
-<html lang="fr">
+<html>
 	<head>
 		<title>Volume</title>
 		<meta charset="utf-8" />
 		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+		<script>
+			SDPIComponents.i18n.locales = {
+				en: { target: "Volume of", music: "The Music app", system: "The Mac (audio output)", step: "Step" },
+				fr: { target: "Volume de", music: "L'app Music", system: "Le Mac (sortie audio)", step: "Pas" },
+			};
+		</script>
 	</head>
 	<body>
-		<sdpi-item label="Volume de">
+		<sdpi-item label="__MSG_target__">
 			<sdpi-select setting="target" default="music">
-				<option value="music">L'app Music</option>
-				<option value="system">Le Mac (sortie audio)</option>
+				<option value="music">__MSG_music__</option>
+				<option value="system">__MSG_system__</option>
 			</sdpi-select>
 		</sdpi-item>
-		<sdpi-item label="Pas">
+		<sdpi-item label="__MSG_step__">
 			<sdpi-range setting="step" min="1" max="20" step="1" default="5" showlabels></sdpi-range>
 		</sdpi-item>
 	</body>

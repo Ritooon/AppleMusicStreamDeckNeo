@@ -1,29 +1,53 @@
 <!doctype html>
-<html lang="fr">
+<html>
 	<head>
 		<title>Playlist</title>
 		<meta charset="utf-8" />
 		<script src="https://sdpi-components.dev/releases/v4/sdpi-components.js"></script>
+		<script>
+			SDPIComponents.i18n.locales = {
+				en: {
+					playlist: "Playlist",
+					loading: "Loading playlists…",
+					choose: "Choose a playlist",
+					shuffle: "Shuffle",
+					keep: "Don't change",
+					on: "Turn on",
+					off: "Turn off",
+					refresh: "Refresh list",
+				},
+				fr: {
+					playlist: "Playlist",
+					loading: "Chargement des playlists…",
+					choose: "Choisir une playlist",
+					shuffle: "Aléatoire",
+					keep: "Ne pas changer",
+					on: "Activer",
+					off: "Désactiver",
+					refresh: "Actualiser la liste",
+				},
+			};
+		</script>
 	</head>
 	<body>
-		<sdpi-item label="Playlist">
+		<sdpi-item label="__MSG_playlist__">
 			<sdpi-select
 				setting="playlistId"
 				datasource="getPlaylists"
-				loading="Chargement des playlists…"
-				placeholder="Choisir une playlist"
+				loading="__MSG_loading__"
+				placeholder="__MSG_choose__"
 				hot-reload
 			></sdpi-select>
 		</sdpi-item>
-		<sdpi-item label="Aléatoire">
+		<sdpi-item label="__MSG_shuffle__">
 			<sdpi-select setting="shuffle" default="keep">
-				<option value="keep">Ne pas changer</option>
-				<option value="true">Activer</option>
-				<option value="false">Désactiver</option>
+				<option value="keep">__MSG_keep__</option>
+				<option value="true">__MSG_on__</option>
+				<option value="false">__MSG_off__</option>
 			</sdpi-select>
 		</sdpi-item>
 		<sdpi-item>
-			<sdpi-button onclick="document.querySelector('sdpi-select[datasource]').refresh()">Actualiser la liste</sdpi-button>
+			<sdpi-button onclick="document.querySelector('sdpi-select[datasource]').refresh()">__MSG_refresh__</sdpi-button>
 		</sdpi-item>
 	</body>
 </html>
