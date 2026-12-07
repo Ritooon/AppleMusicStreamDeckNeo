@@ -185,7 +185,7 @@ class MusicController {
 
 	changeVolume(delta: number, target: VolumeTarget): Promise<string> {
 		const script = target === "system" ? SYSTEM_VOLUME_SCRIPT : MUSIC_VOLUME_SCRIPT;
-		return this.#command(script, [String(Math.round(delta))]);
+		return this.#command(script, [delta < 0 ? "down" : "up", String(Math.abs(Math.round(delta)))]);
 	}
 
 	playPlaylist(id: string, shuffle: PlaylistShuffle = "keep"): Promise<string> {

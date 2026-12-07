@@ -16,3 +16,7 @@ it("les scripts n'utilisent pas de mot réservé comme variable", () => {
 		}
 	}
 });
+
+it("refuse un argument qu'osascript lirait comme une option", async () => {
+	await assert.rejects(scripts.runAppleScript("return 1", ["-5"]), /Argument osascript invalide/);
+});
