@@ -70,6 +70,12 @@ export class NowPlayingAction extends SingletonAction {
 
 /** Calcule le contenu de l'info bar à partir de l'état du lecteur. */
 export function toView(snapshot: MusicSnapshot): InfobarView {
+	if (snapshot.error === "permission") {
+		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Accès à Music refusé", artist: "Réglages › Confidentialité › Automatisation", progress: 0, time: "" };
+	}
+	if (snapshot.error) {
+		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Music ne répond pas", artist: "Voir les logs du plugin", progress: 0, time: "" };
+	}
 	if (!snapshot.running) {
 		return { artwork: PLACEHOLDER, artworkOpacity: 1, track: "Apple Music", artist: "Music n'est pas ouvert", progress: 0, time: "" };
 	}
