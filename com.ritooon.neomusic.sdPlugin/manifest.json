@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "NeoMusic",
-	"Version": "0.1.0.0",
+	"Version": "1.0.0.0",
 	"Author": "Ritooon",
 	"Actions": [
 		{
@@ -191,8 +191,7 @@
 		}
 	],
 	"Nodejs": {
-		"Version": "24",
-		"Debug": "enabled"
+		"Version": "24"
 	},
 	"UUID": "com.ritooon.neomusic"
 }

@@ -1,6 +1,6 @@
 {
     "name": "neomusic-streamdeck",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "private": true,
     "description": "Plugin Stream Deck (Neo) pour piloter Apple Music sur macOS.",
     "type": "module",
