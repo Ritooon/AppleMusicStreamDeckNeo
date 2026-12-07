@@ -82,6 +82,7 @@ export abstract class MusicKeyAction<TSettings extends JsonObject = JsonObject> 
 		const image = this.render(snapshot, this.settingsOf(action.id));
 		if (image === undefined || this.#lastImage.get(action.id) === image) return;
 		this.#lastImage.set(action.id, image);
-		await action.setImage(image);
+		// Stream Deck attend un SVG encodé en data URL ; un SVG brut est ignoré.
+		await action.setImage(`data:image/svg+xml,${encodeURIComponent(image)}`);
 	}
 }
