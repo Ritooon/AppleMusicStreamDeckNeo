@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+	"id": "com.ritooon.neomusic.now-playing",
+	"controller": "Neo",
+	"items": [
+		{
+			"key": "artwork",
+			"type": "pixmap",
+			"rect": [2, 2, 46, 46]
+		},
+		{
+			"key": "track",
+			"type": "text",
+			"rect": [56, 1, 174, 18],
+			"alignment": "left",
+			"text-overflow": "ellipsis",
+			"color": "#ffffff",
+			"font": { "size": 15, "weight": 600 }
+		},
+		{
+			"key": "artist",
+			"type": "text",
+			"rect": [56, 20, 174, 14],
+			"alignment": "left",
+			"text-overflow": "ellipsis",
+			"color": "#b0b0b5",
+			"font": { "size": 12, "weight": 400 }
+		},
+		{
+			"key": "progress",
+			"type": "bar",
+			"rect": [56, 39, 100, 6],
+			"subtype": 0,
+			"range": { "min": 0, "max": 100 },
+			"border_w": 0,
+			"bar_bg_c": "#3a3a3c",
+			"bar_fill_c": "#fa2d48",
+			"value": 0
+		},
+		{
+			"key": "time",
+			"type": "text",
+			"rect": [160, 35, 70, 14],
+			"alignment": "right",
+			"color": "#b0b0b5",
+			"font": { "size": 10, "weight": 400 }
+		}
+	]
+}

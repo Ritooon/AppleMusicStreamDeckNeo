@@ -1,0 +1,198 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "NeoMusic",
+	"Version": "0.1.0.0",
+	"Author": "Ritooon",
+	"Actions": [
+		{
+			"Name": "Lecture / Pause",
+			"UUID": "com.ritooon.neomusic.play-pause",
+			"Icon": "imgs/actions/play-pause/icon",
+			"Tooltip": "Lance ou met en pause la lecture. L'icône suit l'état du lecteur.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/play-pause/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true
+		},
+		{
+			"Name": "Suivant",
+			"UUID": "com.ritooon.neomusic.next",
+			"Icon": "imgs/actions/next/icon",
+			"Tooltip": "Passe au titre suivant.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/next/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true
+		},
+		{
+			"Name": "Précédent",
+			"UUID": "com.ritooon.neomusic.previous",
+			"Icon": "imgs/actions/previous/icon",
+			"Tooltip": "Revient au titre précédent.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/previous/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true
+		},
+		{
+			"Name": "Favori",
+			"UUID": "com.ritooon.neomusic.favorite",
+			"Icon": "imgs/actions/favorite/icon",
+			"Tooltip": "Ajoute ou retire le titre en cours des favoris. Le cœur est plein si le titre est en favori.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/favorite/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true
+		},
+		{
+			"Name": "Volume +",
+			"UUID": "com.ritooon.neomusic.volume-up",
+			"Icon": "imgs/actions/volume-up/icon",
+			"Tooltip": "Augmente le volume (Music ou Mac).",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume-up/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true,
+			"PropertyInspectorPath": "ui/volume.html"
+		},
+		{
+			"Name": "Volume -",
+			"UUID": "com.ritooon.neomusic.volume-down",
+			"Icon": "imgs/actions/volume-down/icon",
+			"Tooltip": "Diminue le volume (Music ou Mac).",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/volume-down/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true,
+			"PropertyInspectorPath": "ui/volume.html"
+		},
+		{
+			"Name": "Aléatoire",
+			"UUID": "com.ritooon.neomusic.shuffle",
+			"Icon": "imgs/actions/shuffle/icon",
+			"Tooltip": "Active ou désactive le mode aléatoire. Rouge = actif.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/shuffle/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true
+		},
+		{
+			"Name": "Répéter",
+			"UUID": "com.ritooon.neomusic.repeat",
+			"Icon": "imgs/actions/repeat/icon",
+			"Tooltip": "Change le mode répétition : désactivé → tout → un seul titre.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/repeat/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true
+		},
+		{
+			"Name": "Playlist",
+			"UUID": "com.ritooon.neomusic.playlist",
+			"Icon": "imgs/actions/playlist/icon",
+			"Tooltip": "Lance la playlist configurée.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/playlist/key",
+					"ShowTitle": false
+				}
+			],
+			"DisableAutomaticStates": true,
+			"SupportedInMultiActions": true,
+			"PropertyInspectorPath": "ui/playlist.html"
+		},
+		{
+			"Name": "En cours de lecture",
+			"UUID": "com.ritooon.neomusic.now-playing",
+			"Icon": "imgs/actions/now-playing/icon",
+			"Tooltip": "Affiche la pochette, le titre, l'artiste et l'avancement dans l'info bar du Stream Deck Neo.",
+			"Controllers": [
+				"Neo"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/now-playing/key"
+				}
+			]
+		}
+	],
+	"Category": "NeoMusic",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Pilotez Apple Music depuis votre Stream Deck Neo : lecture, favoris, volume, aléatoire, répétition, playlists et info bar « En cours de lecture ».",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.6"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "13"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "com.ritooon.neomusic"
+}
