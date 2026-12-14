@@ -2,7 +2,12 @@
     "name": "neomusic-streamdeck",
     "version": "1.0.0",
     "private": true,
-    "description": "Plugin Stream Deck (Neo) pour piloter Apple Music sur macOS.",
+    "description": "Stream Deck plugin (Neo Infobar ready) to control Apple Music on macOS.",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Ritooon/AppleMusicStreamDeckNeo.git"
+    },
     "type": "module",
     "scripts": {
         "build": "npm run icons && rollup -c",
