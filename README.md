@@ -1,61 +1,132 @@
-# NeoMusic : Apple Music sur Stream Deck Neo
+# NeoMusic: Apple Music for Stream Deck Neo
 
-Plugin Stream Deck (SDK 3, Node.js) pour piloter **Apple Music sur macOS** depuis un **Stream Deck Neo**, avec l'info bar « En cours de lecture ».
+[Version française](README.fr.md)
 
-## Actions
+Control **Apple Music on your Mac** from an **Elgato Stream Deck Neo**, and see what's playing right on the Neo **Infobar**: artwork, track, artist and progress.
 
-| Action | Rôle | État affiché |
+NeoMusic is free and open source ([MIT](LICENSE)).
+
+![Music keys](marketplace/gallery-1-controls.png)
+
+## Features
+
+| Action | What it does | What the key shows |
 | --- | --- | --- |
-| Lecture / Pause | Une seule touche pour lancer ou mettre en pause | Icône ▶︎ à l'arrêt, ❚❚ pendant la lecture |
-| Suivant / Précédent | Titre suivant / précédent | — |
-| Favori | Ajoute ou retire le titre en cours des favoris | Cœur plein (violet) si le titre est en favori |
-| Volume + / Volume - | Change le volume de **l'app Music** (défaut) ou du **Mac**, pas réglable (1–20, défaut 5) | Niveau en % sous l'icône |
-| Aléatoire | Active ou désactive le mode aléatoire | Violet = actif, gris = inactif |
-| Répéter | Désactivé → tout → un seul titre | Gris / violet / violet avec badge « 1 » |
-| Playlist | Lance la playlist choisie dans l'inspecteur (liste lue dans Music), avec l'option d'activer ou de couper l'aléatoire | Nom de la playlist sous l'icône |
-| En cours de lecture (info bar Neo) | Pochette, titre, artiste — album, barre de progression et temps `1:23 / 3:45` | Pochette atténuée en pause |
+| Play / Pause | One key to play or pause | ▶︎ when stopped, ❚❚ while playing |
+| Next / Previous | Skip to the next or previous track | |
+| Favorite | Adds or removes the current track from your favorites | Filled heart when the track is a favorite |
+| Volume Up / Volume Down | Changes the volume of the **Music app** (default) or of the **Mac**, adjustable step (1 to 20, default 5) | Current level in % |
+| Shuffle | Turns shuffle on or off | Highlighted when on |
+| Repeat | Cycles off → all → one | Grey / highlighted / highlighted with a "1" badge |
+| Playlist | Starts the playlist you picked in the settings, optionally turning shuffle on or off | Playlist name under the icon |
+| Now Playing (Neo Infobar) | Artwork, track, artist and album, progress bar and `1:23 / 3:45` time | Dimmed artwork while paused |
 
-## Prérequis
+The plugin is available in English and French (it follows the Stream Deck app's language).
 
-- macOS 13 ou plus récent, app **Music**
-- **Stream Deck 7.6** ou plus récent (première version qui ouvre l'info bar du Neo aux plugins)
-- Node.js 20+ et le CLI Stream Deck pour le développement : `npm i -g @elgato/cli`
+![Now Playing on the Infobar](marketplace/gallery-2-infobar.png)
 
-## Installation en développement
+## Requirements
+
+- A Mac with **macOS 13** (Ventura) or later and the **Music** app
+- **Stream Deck app 7.6** or later (the first version that lets plugins use the Neo Infobar)
+- A **Stream Deck Neo** for the Infobar. The keys also work on any other Stream Deck model.
+
+Windows is not supported: Apple Music for Windows has no scripting interface.
+
+## Install
+
+1. Download **[com.ritooon.neomusic.streamDeckPlugin](https://github.com/Ritooon/AppleMusicStreamDeckNeo/raw/main/release/com.ritooon.neomusic.streamDeckPlugin)** (or the file attached to the latest [release](https://github.com/Ritooon/AppleMusicStreamDeckNeo/releases)).
+2. Double-click the file. The Stream Deck app opens and installs the plugin.
+3. The actions appear in the **NeoMusic** category of the action list.
+
+To update, download the new file and double-click it again. To uninstall, remove it from the Plugins tab of the Stream Deck app settings.
+
+## Usage
+
+- Drag the actions you want onto your keys.
+- **Now Playing**: drag it onto the Neo **Infobar** (the strip between the keys and the touch points).
+- **Playlist**: select the key, then pick a playlist from the list in the property inspector (the list is read from Music). You can also choose to turn shuffle on or off when the playlist starts.
+- **Volume**: in the property inspector, choose whether the key changes the Music app volume or the Mac output volume, and set the step.
+
+**First use:** macOS asks you to allow **Stream Deck to control Music**. Click OK. If you refused by mistake, turn it back on in System Settings › Privacy & Security › Automation › Stream Deck › Music.
+
+![Key states](marketplace/gallery-3-states.png)
+
+## Troubleshooting
+
+- **Keys show an alert triangle:** Stream Deck is not allowed to control Music (see *First use* above), or Music rejected the command.
+- **Favorite shows an alert:** for a streaming track that is not in your library, Music can refuse to change its favorite state. Add the track to your library first.
+- **No artwork:** for Apple Music streaming tracks, AppleScript often doesn't expose the artwork. The plugin then looks it up on Apple's public iTunes Search API (artist + title). Some tracks have no match.
+- **Logs:** `~/Library/Application Support/com.elgato.StreamDeck/Plugins/com.ritooon.neomusic.sdPlugin/logs/`
+
+## Build from source
+
+You need Node.js 20 or later and the Stream Deck CLI (`npm i -g @elgato/cli`).
 
 ```bash
+git clone https://github.com/Ritooon/AppleMusicStreamDeckNeo.git
+cd AppleMusicStreamDeckNeo
 npm install
-npm run build        # génère les icônes et compile vers com.ritooon.neomusic.sdPlugin/bin
-npm run link         # lie le plugin à l'app Stream Deck (streamdeck link)
-npm run watch        # recompile et redémarre le plugin à chaque modification
+npm run build        # generates the icons and compiles to com.ritooon.neomusic.sdPlugin/bin
+npm run link         # links the plugin folder to the Stream Deck app (macOS)
+npm run watch        # rebuilds and restarts the plugin on every change
 ```
 
-Au premier appui, macOS demande d'autoriser **Stream Deck à contrôler Music** (Réglages Système → Confidentialité et sécurité → Automatisation).
+Other commands:
 
-Pour l'info bar : dans l'app Stream Deck, glisser l'action **En cours de lecture** sur l'info bar du Neo.
+| Command | What it does |
+| --- | --- |
+| `npm test` | Unit tests |
+| `npm run typecheck` | TypeScript type check |
+| `npm run validate` | Validates the manifest and layouts (run `npm run build` first) |
+| `npm run pack` | Builds and creates `com.ritooon.neomusic.streamDeckPlugin` |
 
-Autres commandes : `npm test` (tests unitaires), `npm run typecheck`, `npm run validate` (manifeste et layouts), `npm run pack` (crée le `.streamDeckPlugin`).
+### How it works
 
-## Fonctionnement
+- Built with the [Stream Deck SDK](https://github.com/elgatosf/streamdeck) v3 (Node.js, TypeScript, bundled with Rollup).
+- `src/music/music-controller.ts` polls Music once per second with a **single** AppleScript run through `osascript`, and only while at least one NeoMusic action is visible. Polling never launches Music; only commands (play, playlist…) can open it.
+- Commands pass their parameters to `osascript` as `argv`, never by string interpolation into the script.
+- Key images are SVGs generated at runtime (`src/icons.ts`). The same pictograms produce the static manifest icons (`npm run icons`).
+- Artwork: first the artwork embedded in the track (exported with AppleScript and resized with `sips`), then the iTunes Search API as a fallback. Artwork is cached.
+- Infobar layout: `com.ritooon.neomusic.sdPlugin/layouts/now-playing.json` (232 × 50 px). Only changed elements are sent to Stream Deck.
 
-- `src/music/music-controller.ts` interroge Music toutes les secondes avec **un seul** script AppleScript (`osascript`), et seulement tant qu'au moins une action est visible. Music n'est jamais lancé par l'interrogation ; seules les commandes (lecture, playlist…) peuvent l'ouvrir.
-- Les commandes passent leurs paramètres en `argv` à `osascript` (pas d'interpolation dans le script).
-- Les images des touches sont des SVG générés à l'exécution (`src/icons.ts`) ; les mêmes pictogrammes servent à générer les icônes statiques du manifeste (`npm run icons`).
-- **Pochette** : d'abord la pochette embarquée dans la piste (export AppleScript puis réduction avec `sips`). Pour les titres Apple Music en streaming, AppleScript ne la fournit souvent pas : le plugin la cherche alors sur l'API publique **iTunes Search** (artiste + titre). Les pochettes sont mises en cache.
-- Info bar : layout `layouts/now-playing.json` (232 × 50 px). Seuls les éléments modifiés sont renvoyés au Stream Deck.
+### Project layout
 
-## Langues
+```
+src/actions/                    one file per group of actions
+src/music/                      AppleScript, polling, parsing, artwork
+src/icons.ts                    key images (SVG)
+com.ritooon.neomusic.sdPlugin/  manifest, translations (en.json, fr.json), layouts, property inspectors (ui/)
+scripts/                        icon and screenshot generation
+test/                           unit tests (node:test)
+release/                        ready-to-install build
+```
 
-Le plugin est en anglais (langue par défaut) et en français. Stream Deck choisit selon sa propre langue.
+### Translations
 
-- Noms et infobulles des actions : `en.json` / `fr.json` dans le dossier `.sdPlugin` (le manifeste contient l'anglais).
-- Messages de l'info bar : section `Localization` de ces mêmes fichiers, lue avec `streamDeck.i18n.t()`.
-- Inspecteurs de propriétés : `SDPIComponents.i18n.locales` dans chaque fichier `ui/*.html`.
+- Action names and tooltips: `en.json` / `fr.json` in the `.sdPlugin` folder (the manifest holds English).
+- Infobar messages: the `Localization` section of the same files, read with `streamDeck.i18n.t()`.
+- Property inspectors: `SDPIComponents.i18n.locales` in each `ui/*.html` file.
 
-Pour ajouter une langue (de, es, ja, ko, zh_CN, zh_TW), créer le fichier JSON correspondant et compléter les deux fichiers HTML. Le test `test/i18n.test.ts` vérifie que tout est traduit.
+To add a language supported by Stream Deck (de, es, ja, ko, zh_CN, zh_TW), create its JSON file and complete the two HTML files. `test/i18n.test.ts` checks that every string is translated.
 
-## Limites connues
+## Contributing
 
-- macOS uniquement : Apple Music sous Windows n'offre pas d'interface de script.
-- Le favori s'appuie sur la propriété `favorited` (macOS récents) ou `loved` (plus anciens). Pour un titre en streaming qui n'est pas dans la bibliothèque, Music peut refuser la modification : la touche affiche alors l'alerte.
-- La progression est rafraîchie toutes les secondes.
+Issues and pull requests are welcome.
+
+1. Fork the repository and create a branch.
+2. Make your change, then run `npm test`, `npm run typecheck` and `npm run build && npm run validate`.
+3. Test it on a real Stream Deck with `npm run link` and `npm run watch`.
+4. Open a pull request describing what changed and how you tested it.
+
+GitHub Actions runs the tests and the build on every pull request.
+
+### Publishing a release (maintainers)
+
+1. Bump the version in `package.json` and in `com.ritooon.neomusic.sdPlugin/manifest.json` (`x.y.z.0`).
+2. Run `npm run pack` and copy the file to `release/` so the direct download link stays current.
+3. Create a GitHub release with a `vX.Y.Z` tag. The *Release* workflow builds the plugin and attaches the `.streamDeckPlugin` file to it.
+
+## License
+
+[MIT](LICENSE). Not affiliated with or endorsed by Apple or Elgato. Apple Music is a trademark of Apple Inc. Stream Deck is a trademark of Corsair Memory, Inc.
